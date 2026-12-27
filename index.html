@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zlatev Construction Service Limited | London</title>
+  <style>
+    :root {
+      --navy: #0f1f38;
+      --gold: #f59e0b;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background: var(--navy);
+      color: #fff;
+      padding: 18px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .nav {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo-box {
+      width: 42px; height: 42px; border-radius: 10px;
+      background: var(--gold); color: var(--navy);
+      display: grid; place-items: center; font-weight: 800; font-size: 20px;
+    }
+    .brand-title { font-weight: 800; font-size: 16px; letter-spacing: 0.4px; }
+    .brand-sub { font-size: 11px; color: var(--gold); text-transform: uppercase; letter-spacing: 1px; }
+    .nav-links { display: flex; gap: 16px; flex-wrap: wrap; }
+    .nav-links a { color: #e2e8f0; text-decoration: none; font-size: 14px; font-weight: 600; }
+    .nav-links a:hover { color: var(--gold); }
+
+    .hero {
+      background: linear-gradient(135deg, #0f1f38 0%, #1e3a5f 100%);
+      color: #fff;
+      padding: 56px 20px;
+    }
+    .container { max-width: 1100px; margin: 0 auto; }
+    .badge {
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.18);
+      border: 1px solid var(--gold);
+      color: #fde68a;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(28px, 5vw, 44px); line-height: 1.15; margin-bottom: 14px; }
+    .hero p { color: #cbd5e1; max-width: 680px; font-size: 17px; margin-bottom: 24px; }
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      display: inline-block;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-weight: 700;
+      text-decoration: none;
+      border: 0;
+      cursor: pointer;
+    }
+    .btn-gold { background: var(--gold); color: var(--navy); }
+    .btn-outline { background: transparent; color: #fff; border: 1px solid #64748b; }
+
+    section { padding: 48px 20px; }
+    h2 { font-size: 28px; margin-bottom: 8px; color: var(--navy); }
+    .section-sub { color: var(--muted); margin-bottom: 24px; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+    }
+    .card-body { padding: 18px; }
+    .card h3 { font-size: 18px; margin-bottom: 6px; color: var(--navy); }
+    .card p { color: var(--muted); font-size: 14px; }
+    .loc { margin-top: 12px; font-size: 13px; font-weight: 700; color: #b45309; }
+
+    .project-img {
+      width: 100%; height: 210px; object-fit: cover; display: block; background: #cbd5e1;
+    }
+    .flyer-img {
+      width: 100%; height: 340px; object-fit: contain; background: #0f172a; display: block; cursor: zoom-in;
+    }
+    .flyer-caption { padding: 12px 14px; font-size: 13px; color: var(--muted); font-weight: 600; }
+
+    .contact-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .contact-item { margin-bottom: 12px; }
+    .contact-item a { color: var(--navy); font-weight: 700; text-decoration: none; }
+    form input, form textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 10px;
+      font-family: inherit;
+    }
+    footer {
+      background: var(--navy);
+      color: #cbd5e1;
+      text-align: center;
+      padding: 24px 20px;
+      font-size: 14px;
+    }
+    footer a { color: var(--gold); text-decoration: none; }
+
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.88);
+      z-index: 50;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal.open { display: flex; }
+    .modal-content { max-width: 720px; width: 100%; text-align: center; position: relative; }
+    .modal-content img { max-width: 100%; max-height: 80vh; border-radius: 10px; }
+    .modal-close {
+      position: absolute; top: -12px; right: 0;
+      background: #fff; color: #000; border: 0; border-radius: 999px;
+      width: 34px; height: 34px; font-size: 20px; cursor: pointer; font-weight: 700;
+    }
+    .modal-cap { color: #fff; margin-top: 10px; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <div class="brand">
+        <div class="logo-box">Z</div>
+        <div>
+          <div class="brand-title">ZLATEV</div>
+          <div class="brand-sub">Construction Service Ltd</div>
+        </div>
+      </div>
+      <nav class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#projects">Projects</a>
+        <a href="#flyers">Flyers &amp; Cards</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <div class="badge">25+ Years Experience • London, UK</div>
+      <h1>Zlatev Construction Service Limited</h1>
+      <p>Reliable residential refurbishments, extensions, loft conversions, kitchens, bathrooms, plastering, painting, handyman and cleaning services across London.</p>
+      <div class="cta-row">
+        <a class="btn btn-gold" href="tel:07352480351">Call 07352480351</a>
+        <a class="btn btn-outline" href="#contact">Request a Quote</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="container">
+      <h2>Our Services</h2>
+      <p class="section-sub">Quality workmanship, clear communication, and competitive rates.</p>
+      <div class="grid-3">
+        <div class="card"><div class="card-body"><h3>Home Renovations</h3><p>Full property refurbishments, structural updates, and modern finishes.</p></div></div>
+        <div class="card"><div class="card-body"><h3>Loft Conversions</h3><p>Extra living space, bedrooms, insulation, and dormer installations.</p></div></div>
+        <div class="card"><div class="card-body"><h3>Extensions</h3><p>Rear and side extensions built to UK standards with clean handover.</p></div></div>
+        <div class="card"><div class="card-body"><h3>Kitchens &amp; Bathrooms</h3><p>Complete fitting, tiling, plumbing coordination, and lighting.</p></div></div>
+        <div class="card"><div class="card-body"><h3>Plasterboarding &amp; Plastering</h3><p>Smooth walls and ceilings ready for painting or decorating.</p></div></div>
+        <div class="card"><div class="card-body"><h3>Painting &amp; Decorating</h3><p>Interior and exterior painting, woodwork, and wallpaper hanging.</p></div></div>
+        <div class="card"><div class="card-body"><h3>Handyman Services</h3><p>Repairs, doors, locks, shelving, TV mounting, and furniture assembly.</p></div></div>
+        <div class="card"><div class="card-body"><h3>Cleaning Services</h3><p>Deep cleaning, end-of-tenancy cleans, carpets, and post-build tidy.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="container">
+      <h2>Recent Projects</h2>
+      <p class="section-sub">Completed builds and refurbishments.</p>
+      <div class="grid-3">
+        <div class="card">
+          <img class="project-img" src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80" alt="Full Victorian House Refurbishment" />
+          <div class="card-body">
+            <h3>Full Victorian House Refurbishment</h3>
+            <p>Complete internal strip-out, structural works, new kitchen, two bathrooms, and exterior rendering.</p>
+            <div class="loc">London</div>
+          </div>
+        </div>
+        <div class="card">
+          <img class="project-img" src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=900&q=80" alt="Open-Plan Rear Extension" />
+          <div class="card-body">
+            <h3>Open-Plan Rear Extension</h3>
+            <p>RSJ steel installation, bi-fold doors, skylights, bespoke kitchen fitting, and engineered oak flooring.</p>
+            <div class="loc">London</div>
+          </div>
+        </div>
+        <div class="card">
+          <img class="project-img" src="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&w=900&q=80" alt="Bespoke Bathroom Suite" />
+          <div class="card-body">
+            <h3>Bespoke Bathroom Suite</h3>
+            <p>Full tanking/waterproofing, large-format porcelain tiles, concealed plumbing, and warm LED lighting.</p>
+            <div class="loc">London</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="flyers">
+    <div class="container">
+      <h2>Flyers &amp; Business Cards</h2>
+      <p class="section-sub">Tap any image to zoom.</p>
+      <div class="grid-2">
+        <div class="card">
+          <img class="flyer-img" src="97.jpg" alt="Zlatev Construction Service Limited Flyer 1" onclick="openModal(this.src, this.alt)" />
+          <div class="flyer-caption">Handyman, Painting &amp; Cleaning (97.jpg)</div>
+        </div>
+        <div class="card">
+          <img class="flyer-img" src="98.jpg" alt="Zlatev Construction Service Limited Flyer 2" onclick="openModal(this.src, this.alt)" />
+          <div class="flyer-caption">Painting &amp; Decorating — 25+ Years (98.jpg)</div>
+        </div>
+        <div class="card">
+          <img class="flyer-img" src="97_2.jpg" alt="Zlatev Business Card / Flyer Copy 1" onclick="openModal(this.src, this.alt)" />
+          <div class="flyer-caption">Additional Flyer / Card (97_2.jpg)</div>
+        </div>
+        <div class="card">
+          <img class="flyer-img" src="98_2.jpg" alt="Zlatev Business Card / Flyer Copy 2" onclick="openModal(this.src, this.alt)" />
+          <div class="flyer-caption">Additional Flyer / Card (98_2.jpg)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <h2>Contact Us</h2>
+      <p class="section-sub">Free advice and quotations across London.</p>
+      <div class="contact-box">
+        <div>
+          <div class="contact-item"><strong>Company:</strong> Zlatev Construction Service Limited</div>
+          <div class="contact-item"><strong>Location:</strong> London</div>
+          <div class="contact-item"><strong>Phone:</strong> <a href="tel:07352480351">07352480351</a></div>
+          <div class="contact-item"><strong>Email:</strong> <a href="mailto:zlatevconstructionltd@gmail.com">zlatevconstructionltd@gmail.com</a></div>
+        </div>
+        <form onsubmit="sendQuote(event)">
+          <input type="text" id="qName" placeholder="Your name" required />
+          <input type="tel" id="qPhone" placeholder="Your phone number" required />
+          <textarea id="qMsg" rows="4" placeholder="Tell us about your project..." required></textarea>
+          <button class="btn btn-gold" type="submit">Send Quote Request</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Zlatev Construction Service Limited • London • <a href="tel:07352480351">07352480351</a> • <a href="mailto:zlatevconstructionltd@gmail.com">zlatevconstructionltd@gmail.com</a></p>
+  </footer>
+
+  <div class="modal" id="imgModal" onclick="closeModal(event)">
+    <div class="modal-content">
+      <button class="modal-close" type="button" onclick="closeModal()">&times;</button>
+      <img id="modalImg" src="" alt="" />
+      <div class="modal-cap" id="modalCap"></div>
+    </div>
+  </div>
+
+  <script>
+    function openModal(src, alt) {
+      document.getElementById("modalImg").src = src;
+      document.getElementById("modalCap").textContent = alt;
+      document.getElementById("imgModal").classList.add("open");
+    }
+    function closeModal(e) {
+      if (!e || e.target.id === "imgModal" || e.target.classList.contains("modal-close")) {
+        document.getElementById("imgModal").classList.remove("open");
+      }
+    }
+    function sendQuote(e) {
+      e.preventDefault();
+      const name = encodeURIComponent(document.getElementById("qName").value);
+      const phone = encodeURIComponent(document.getElementById("qPhone").value);
+      const msg = encodeURIComponent(document.getElementById("qMsg").value);
+      window.location.href = `mailto:zlatevconstructionltd@gmail.com?subject=Quote%20Request%20from%20${name}&body=Phone:%20${phone}%0A%0A${msg}`;
+    }
+  </script>
+</body>
+</html>
